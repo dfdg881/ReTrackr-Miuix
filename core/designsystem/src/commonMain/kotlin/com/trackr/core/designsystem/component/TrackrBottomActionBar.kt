@@ -11,7 +11,7 @@ import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
-import com.itos.coui.theme.CouiTheme
+import com.trackr.core.designsystem.compat.theme.CouiTheme
 import com.trackr.core.designsystem.coui.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment

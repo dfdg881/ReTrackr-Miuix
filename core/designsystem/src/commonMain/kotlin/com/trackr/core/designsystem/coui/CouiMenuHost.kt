@@ -4,11 +4,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import com.itos.coui.menu.CouiMenuAnchor
-import com.itos.coui.menu.CouiMenuDefaults
-import com.itos.coui.menu.CouiMenuItem
-import com.itos.coui.menu.Menu
-import com.itos.coui.theme.CouiTheme
+import com.trackr.core.designsystem.compat.menu.CouiMenuAnchor
+import com.trackr.core.designsystem.compat.menu.CouiMenuDefaults
+import com.trackr.core.designsystem.compat.menu.CouiMenuItem
+import com.trackr.core.designsystem.compat.menu.Menu
+import com.trackr.core.designsystem.compat.theme.CouiTheme
 
 /**
  * COUI 菜单统一入口（对齐 Demo 默认风格）：
@@ -56,6 +56,7 @@ fun <T> CouiMenuHost(
             style = CouiMenuDefaults.style(CouiTheme.isDark),
             anchor = anchor,
             headerText = headerText,
+            itemModifier = itemModifier,
         )
     }
 }

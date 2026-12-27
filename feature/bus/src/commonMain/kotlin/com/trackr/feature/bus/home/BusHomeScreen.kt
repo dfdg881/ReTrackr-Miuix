@@ -63,8 +63,8 @@ import com.trackr.core.designsystem.resources.ic_my_location
 import com.trackr.core.designsystem.component.TrackrPullToRefreshIndicator
 import com.trackr.core.designsystem.component.SectionTitle
 import com.trackr.core.designsystem.theme.TrackrTheme
-import com.itos.coui.layout.CouiPageDefaults
-import com.itos.coui.topappbar.CouiCollapsingAppBarDefaults
+import com.trackr.core.designsystem.compat.layout.CouiPageDefaults
+import com.trackr.core.designsystem.compat.topappbar.CouiCollapsingAppBarDefaults
 import com.trackr.feature.bus.citypicker.CityPickerBottomSheet
 import com.trackr.feature.bus.resources.Res as BusRes
 import com.trackr.feature.bus.resources.bus_home_search_hint

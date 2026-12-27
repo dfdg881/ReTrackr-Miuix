@@ -24,12 +24,12 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.itos.coui.layout.Divider
-import com.itos.coui.layout.Footer
-import com.itos.coui.layout.Group
-import com.itos.coui.text.CouiTextKind
-import com.itos.coui.text.Text as CouiText
-import com.itos.coui.theme.CouiTheme
+import com.trackr.core.designsystem.compat.layout.Divider
+import com.trackr.core.designsystem.compat.layout.Footer
+import com.trackr.core.designsystem.compat.layout.Group
+import com.trackr.core.designsystem.compat.text.CouiTextKind
+import com.trackr.core.designsystem.compat.text.Text as CouiText
+import com.trackr.core.designsystem.compat.theme.CouiTheme
 import com.trackr.core.designsystem.component.TrackrBottomActionBar
 import com.trackr.core.designsystem.component.TrackrPage
 import com.trackr.core.designsystem.coui.Button
@@ -73,7 +73,7 @@ fun AmapKeyScreen(
     val clipboard = LocalClipboard.current
     val clipboardScope = rememberCoroutineScope()
     val uriHandler = LocalUriHandler.current
-    val pageColors = com.itos.coui.layout.CouiPageDefaults.themeColors()
+    val pageColors = com.trackr.core.designsystem.compat.layout.CouiPageDefaults.themeColors()
 
     fun copy(text: String, what: String) {
         clipboardScope.launch { clipboard.setClipEntry(plainTextClipEntry(text)) }

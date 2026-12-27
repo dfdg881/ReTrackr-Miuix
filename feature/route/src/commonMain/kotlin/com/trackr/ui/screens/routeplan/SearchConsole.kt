@@ -1,7 +1,7 @@
 package com.trackr.ui.screens.routeplan
 
 import com.trackr.core.designsystem.coui.tapThroughWhileScrolling
-import com.itos.coui.shape.CouiShape
+import com.trackr.core.designsystem.compat.shape.CouiShape
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut

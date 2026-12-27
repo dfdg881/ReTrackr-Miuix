@@ -32,16 +32,16 @@ import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.itos.coui.layout.Scaffold as CouiScaffold
-import com.itos.coui.text.CouiTextKind
-import com.itos.coui.text.rememberCouiTextStyle
-import com.itos.coui.theme.CouiTheme
-import com.itos.coui.theme.LocalCouiContentColor
-import com.itos.coui.theme.LocalCouiTextStyle
-import com.itos.coui.topappbar.CouiTopAppBarDefaults
-import com.itos.coui.topappbar.CouiTopAppBarScrollBehavior
-import com.itos.coui.topappbar.LargeTopAppBar as CouiLargeTopAppBar
-import com.itos.coui.topappbar.TopAppBar as CouiTopAppBar
+import com.trackr.core.designsystem.compat.layout.Scaffold as CouiScaffold
+import com.trackr.core.designsystem.compat.text.CouiTextKind
+import com.trackr.core.designsystem.compat.text.rememberCouiTextStyle
+import com.trackr.core.designsystem.compat.theme.CouiTheme
+import com.trackr.core.designsystem.compat.theme.LocalCouiContentColor
+import com.trackr.core.designsystem.compat.theme.LocalCouiTextStyle
+import com.trackr.core.designsystem.compat.topappbar.CouiTopAppBarDefaults
+import com.trackr.core.designsystem.compat.topappbar.CouiTopAppBarScrollBehavior
+import com.trackr.core.designsystem.compat.topappbar.LargeTopAppBar as CouiLargeTopAppBar
+import com.trackr.core.designsystem.compat.topappbar.TopAppBar as CouiTopAppBar
 
 /**
  * COUI-Kit 版本的 `Scaffold`：保留原 Material 3 调用方式（含 `snackbarHost`、`contentWindowInsets`），
@@ -177,7 +177,7 @@ object TopAppBarDefaults {
 }
 
 @Composable
-private fun TopAppBarColors.toCouiColors(): com.itos.coui.topappbar.CouiTopAppBarColors =
+private fun TopAppBarColors.toCouiColors(): com.trackr.core.designsystem.compat.topappbar.CouiTopAppBarColors =
     CouiTopAppBarDefaults.colors(
         backgroundColor = containerColor.takeIf { it.isSpecified } ?: Color.Unspecified,
         titleColor = titleContentColor.takeIf { it.isSpecified } ?: Color.Unspecified,

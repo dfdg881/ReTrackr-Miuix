@@ -29,9 +29,9 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.itos.coui.effect.couiButtonFeedback
-import com.itos.coui.theme.CouiTheme
-import com.itos.coui.theme.LocalCouiContentColor
+import com.trackr.core.designsystem.compat.effect.couiButtonFeedback
+import com.trackr.core.designsystem.compat.theme.CouiTheme
+import com.trackr.core.designsystem.compat.theme.LocalCouiContentColor
 import com.trackr.core.designsystem.theme.TrackrShape
 
 /**

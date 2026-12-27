@@ -2,7 +2,7 @@ package com.trackr.ui.screens.linedetail
 
 import com.trackr.core.designsystem.coui.tapThroughWhileScrolling
 import com.trackr.core.designsystem.component.TrackrBackButton
-import com.itos.coui.shape.CouiShape
+import com.trackr.core.designsystem.compat.shape.CouiShape
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.core.Spring
@@ -53,7 +53,7 @@ import com.trackr.core.designsystem.coui.IconButton
 import androidx.compose.material3.MaterialTheme
 import com.trackr.core.designsystem.coui.OutlinedButton
 import com.trackr.core.designsystem.coui.Scaffold
-import com.itos.coui.theme.CouiTheme
+import com.trackr.core.designsystem.compat.theme.CouiTheme
 import com.trackr.core.designsystem.coui.SnackbarDuration
 import com.trackr.core.designsystem.coui.Surface
 import androidx.compose.material3.Text
@@ -93,8 +93,8 @@ import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import com.trackr.core.designsystem.component.TrackrPullToRefreshIndicator
 import com.trackr.core.designsystem.component.couiPressScale
-import com.itos.coui.layout.CouiPageDefaults
-import com.itos.coui.shape.CouiCapsuleShape
+import com.trackr.core.designsystem.compat.layout.CouiPageDefaults
+import com.trackr.core.designsystem.compat.shape.CouiCapsuleShape
 import com.trackr.core.designsystem.component.FullscreenErrorView
 import com.trackr.core.designsystem.component.FullscreenLoadingView
 import com.trackr.core.designsystem.resources.Res

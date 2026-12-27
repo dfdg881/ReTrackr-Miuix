@@ -20,10 +20,10 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.itos.coui.motion.couiPressMotion
-import com.itos.coui.motion.couiTouchMotion
-import com.itos.coui.motion.rememberCouiPressMotion
-import com.itos.coui.motion.rememberCouiTouchMotion
+import com.trackr.core.designsystem.compat.motion.couiPressMotion
+import com.trackr.core.designsystem.compat.motion.couiTouchMotion
+import com.trackr.core.designsystem.compat.motion.rememberCouiPressMotion
+import com.trackr.core.designsystem.compat.motion.rememberCouiTouchMotion
 import com.trackr.core.designsystem.coui.CouiRuntime
 import com.trackr.core.designsystem.coui.tapThroughWhileScrolling
 

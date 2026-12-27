@@ -33,7 +33,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -41,34 +40,29 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.ScrollState
-import android.os.Build
-import com.itos.coui.effect.LocalCouiContourGlowEnabled
-import com.itos.coui.effect.couiButtonFeedback
-import com.itos.coui.icon.Icon
-import com.itos.coui.icons.CouiIcons
-import com.itos.coui.layout.CouiPageDefaults
-import com.itos.coui.layout.Divider
-import com.itos.coui.layout.Group
-import com.itos.coui.layout.Item
-import com.itos.coui.layout.Scaffold
-import com.itos.coui.menu.CouiMenuDefaults
-import com.itos.coui.menu.CouiMenuItem
-import com.itos.coui.menu.Menu
-import com.itos.coui.menu.couiMenuAnchor
-import com.itos.coui.menu.rememberCouiMenuAnchor
-import com.itos.coui.radiobutton.RadioButton
-import com.itos.coui.scroll.CouiOverscrollEffect
-import com.itos.coui.scroll.couiVerticalScroll
-import com.itos.coui.scroll.rememberCouiOverscrollEffect
-import com.itos.coui.shape.CouiShape
-import com.itos.coui.switch.Switch
-import com.itos.coui.text.CouiTextKind
-import com.itos.coui.text.Text as CouiText
-import com.itos.coui.text.rememberCouiTextStyle
-import com.itos.coui.theme.CouiTheme
-import com.itos.coui.topappbar.CouiTopAppBarButtonDefaults
-import com.itos.coui.topappbar.LargeTopAppBar
-import com.itos.coui.topappbar.TopAppBarButton
+import com.trackr.core.designsystem.compat.effect.couiButtonFeedback
+import com.trackr.core.designsystem.compat.icon.Icon
+import com.trackr.core.designsystem.compat.icons.CouiIcons
+import com.trackr.core.designsystem.compat.layout.CouiPageDefaults
+import com.trackr.core.designsystem.compat.layout.Divider
+import com.trackr.core.designsystem.compat.layout.Group
+import com.trackr.core.designsystem.compat.layout.Item
+import com.trackr.core.designsystem.compat.layout.Scaffold
+import com.trackr.core.designsystem.compat.menu.CouiMenuDefaults
+import com.trackr.core.designsystem.compat.menu.CouiMenuItem
+import com.trackr.core.designsystem.compat.menu.Menu
+import com.trackr.core.designsystem.compat.menu.couiMenuAnchor
+import com.trackr.core.designsystem.compat.menu.rememberCouiMenuAnchor
+import com.trackr.core.designsystem.compat.radiobutton.RadioButton
+import com.trackr.core.designsystem.compat.scroll.CouiOverscrollEffect
+import com.trackr.core.designsystem.compat.scroll.couiVerticalScroll
+import com.trackr.core.designsystem.compat.scroll.rememberCouiOverscrollEffect
+import com.trackr.core.designsystem.compat.shape.CouiShape
+import com.trackr.core.designsystem.compat.switch.Switch
+import com.trackr.core.designsystem.compat.text.CouiTextKind
+import com.trackr.core.designsystem.compat.text.Text as CouiText
+import com.trackr.core.designsystem.compat.theme.CouiTheme
+import com.trackr.core.designsystem.compat.topappbar.LargeTopAppBar
 import com.trackr.core.designsystem.coui.CouiMenuHost
 import com.trackr.core.designsystem.coui.CouiRuntime
 
@@ -142,9 +136,8 @@ fun TrackrPage(
 }
 
 /**
- * COUI-Kit Demo 的顶栏圆形图标按钮（`DemoSettingsPage` 返回键 / 顶栏操作同款，直接照抄）：
- * API 34+ 且在 COUI 顶栏内时使用带浮动玻璃材质、轮廓光、跟手高光与阴影的 COUI `TopAppBarButton`；
- * 低版本 / 主机测试 / 非顶栏位置退回 Demo 的 48dp 圆形按压反馈按钮。
+ * 顶栏圆形图标按钮（对齐 COUI-Kit Demo 的 48dp 圆形按压反馈按钮）：
+ * Miuix 路径下统一使用同形态的按压反馈按钮（不依赖玻璃材质 / 着色器，API 29 可用）。
  */
 @Composable
 fun CouiTopBarIconButton(
@@ -158,47 +151,22 @@ fun CouiTopBarIconButton(
 ) {
     val dark = CouiTheme.isDark
     val resolvedTint = if (enabled) tint else tint.copy(alpha = 0.38f)
-    if (inCouiTopBar && Build.VERSION.SDK_INT >= 34 && !CouiRuntime.isRobolectric) {
-        val density = LocalDensity.current.density
-        val contour = LocalCouiContourGlowEnabled.current
-        TopAppBarButton(
-            modifier = modifier,
-            onClick = onClick,
-            enabled = enabled,
-            style = CouiTopAppBarButtonDefaults.style(dark).copy(
-                contentColor = resolvedTint,
-                textStyle = rememberCouiTextStyle(CouiTextKind.TopBar),
-                cursorColor = CouiTheme.colorScheme.accent,
-                material = { CouiTopAppBarButtonDefaults.systemMaterial(dark, it) },
-                shadow = { CouiTopAppBarButtonDefaults.shadow(dark, it, density, contour, alphaScale = 1f) },
-            ),
-            themeTint = CouiTheme.materialTintFor(dark),
-        ) {
-            Icon(
-                modifier = Modifier.size(24.dp),
-                imageVector = icon,
-                contentDescription = contentDescription,
-                tint = resolvedTint,
-            )
-        }
-    } else {
-        val source = remember { MutableInteractionSource() }
-        Box(
-            modifier = modifier
-                .size(48.dp)
-                .clip(CouiShape(24.dp, 2f))
-                .couiButtonFeedback(dark, source, enabled)
-                .clickable(source, indication = null, enabled = enabled, role = Role.Button, onClick = onClick)
-                .semantics { if (contentDescription != null) this.contentDescription = contentDescription },
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                modifier = Modifier.size(24.dp),
-                imageVector = icon,
-                contentDescription = null,
-                tint = resolvedTint,
-            )
-        }
+    val source = remember { MutableInteractionSource() }
+    Box(
+        modifier = modifier
+            .size(48.dp)
+            .clip(CouiShape(24.dp, 2f))
+            .couiButtonFeedback(dark, source, enabled)
+            .clickable(source, indication = null, enabled = enabled, role = Role.Button, onClick = onClick)
+            .semantics { if (contentDescription != null) this.contentDescription = contentDescription },
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            modifier = Modifier.size(24.dp),
+            imageVector = icon,
+            contentDescription = null,
+            tint = resolvedTint,
+        )
     }
 }
 

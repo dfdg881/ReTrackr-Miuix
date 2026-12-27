@@ -40,8 +40,8 @@ import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
-import com.itos.coui.theme.CouiTheme
-import com.itos.coui.theme.LocalCouiContentColor
+import com.trackr.core.designsystem.compat.theme.CouiTheme
+import com.trackr.core.designsystem.compat.theme.LocalCouiContentColor
 import com.trackr.core.designsystem.theme.TrackrShape
 
 /** 输入框配色：未显式指定的角色按 COUI 主题（卡片底 + 强调描边 + `outlineVariant` 静止描边）解析。 */

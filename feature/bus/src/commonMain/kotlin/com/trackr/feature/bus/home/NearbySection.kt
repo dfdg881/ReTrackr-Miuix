@@ -37,10 +37,10 @@ import com.trackr.core.designsystem.resources.ic_chevron_right
 import com.trackr.core.designsystem.theme.TrackrShape
 import com.trackr.core.designsystem.theme.TrackrTheme
 import com.trackr.core.designsystem.theme.item
-import com.itos.coui.layout.CouiPageDefaults
-import com.itos.coui.layout.Divider
-import com.itos.coui.layout.Group
-import com.itos.coui.theme.CouiTheme
+import com.trackr.core.designsystem.compat.layout.CouiPageDefaults
+import com.trackr.core.designsystem.compat.layout.Divider
+import com.trackr.core.designsystem.compat.layout.Group
+import com.trackr.core.designsystem.compat.theme.CouiTheme
 import com.trackr.feature.bus.resources.Res as BusRes
 import com.trackr.feature.bus.resources.bus_nearby_empty
 import com.trackr.feature.bus.resources.bus_nearby_stop_detail

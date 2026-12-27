@@ -28,11 +28,11 @@ import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
-import com.itos.coui.effect.couiButtonFeedback
-import com.itos.coui.shape.CouiShape
-import com.itos.coui.text.CouiTextKind
-import com.itos.coui.text.Text as CouiText
-import com.itos.coui.theme.CouiTheme
+import com.trackr.core.designsystem.compat.effect.couiButtonFeedback
+import com.trackr.core.designsystem.compat.shape.CouiShape
+import com.trackr.core.designsystem.compat.text.CouiTextKind
+import com.trackr.core.designsystem.compat.text.Text as CouiText
+import com.trackr.core.designsystem.compat.theme.CouiTheme
 import com.trackr.core.designsystem.coui.Surface
 import com.trackr.core.designsystem.theme.TrackrShape
 import com.trackr.core.designsystem.theme.TrackrTheme

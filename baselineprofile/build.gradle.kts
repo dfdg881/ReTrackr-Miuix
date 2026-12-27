@@ -11,8 +11,8 @@ android {
     namespace = "com.trackr.baselineprofile"
 
     defaultConfig {
-        // 与被测应用保持一致（应用 minSdk 31，COUI-Kit 要求 Android 12+）
-        minSdk = 31
+        // 与被测应用保持一致（Android 10，API 29）
+        minSdk = 29
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

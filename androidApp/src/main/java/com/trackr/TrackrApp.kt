@@ -32,7 +32,7 @@ class TrackrApp : Application() {
     override fun onCreate() {
         super.onCreate()
 
-        // COUI-Kit：启用 Material 3 适配策略，让 COUI 组件跟随 TrackrTheme 的颜色与字体（幂等，可被宿主测试重复调用）
+        // 兼容层初始化入口（Miuix 无需初始化，保留幂等调用以便宿主测试重复调用）
         CouiSupport.initialize()
 
         // 网络客户端、数据源、存储和仓库由 Koin 懒构建。startKoin 只登记定义，不触发磁盘 I/O

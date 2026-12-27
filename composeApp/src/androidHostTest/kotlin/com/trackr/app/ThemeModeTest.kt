@@ -27,7 +27,7 @@ import com.trackr.core.model.UiMode
 import com.trackr.core.testing.FakeSettingsRepository
 import com.trackr.ui.screens.me.ThemeSettingsViewModel
 import com.trackr.ui.screens.me.ThemeSettingsScreen
-import com.itos.coui.theme.CouiPresets
+import com.trackr.core.designsystem.compat.theme.CouiPresets
 import com.trackr.core.designsystem.theme.generatedThemeColorScheme
 import com.trackr.core.designsystem.theme.themeSeedColor
 import org.junit.Assert.assertEquals

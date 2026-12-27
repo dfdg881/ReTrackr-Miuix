@@ -48,13 +48,13 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.itos.coui.layout.CouiPageDefaults
-import com.itos.coui.layout.Divider
-import com.itos.coui.layout.Group
-import com.itos.coui.segmentbutton.SegmentedControl
-import com.itos.coui.text.CouiTextKind
-import com.itos.coui.text.Text as CouiText
-import com.itos.coui.theme.CouiTheme
+import com.trackr.core.designsystem.compat.layout.CouiPageDefaults
+import com.trackr.core.designsystem.compat.layout.Divider
+import com.trackr.core.designsystem.compat.layout.Group
+import com.trackr.core.designsystem.compat.segmentbutton.SegmentedControl
+import com.trackr.core.designsystem.compat.text.CouiTextKind
+import com.trackr.core.designsystem.compat.text.Text as CouiText
+import com.trackr.core.designsystem.compat.theme.CouiTheme
 import com.trackr.core.designsystem.component.ColorPickerDialog
 import com.trackr.core.designsystem.component.CouiPill
 import com.trackr.core.designsystem.component.TrackrBackButton

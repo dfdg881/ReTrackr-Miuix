@@ -20,11 +20,11 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.trackr.core.designsystem.component.CouiPill
 import com.trackr.core.designsystem.component.ExpressiveCard
-import com.itos.coui.layout.CouiPageDefaults
-import com.itos.coui.shape.CouiShape
-import com.itos.coui.text.CouiTextKind
-import com.itos.coui.text.Text as CouiText
-import com.itos.coui.theme.CouiTheme
+import com.trackr.core.designsystem.compat.layout.CouiPageDefaults
+import com.trackr.core.designsystem.compat.shape.CouiShape
+import com.trackr.core.designsystem.compat.text.CouiTextKind
+import com.trackr.core.designsystem.compat.text.Text as CouiText
+import com.trackr.core.designsystem.compat.theme.CouiTheme
 import com.trackr.core.designsystem.component.HeroNumeral
 import com.trackr.core.designsystem.resources.Res
 import com.trackr.core.designsystem.resources.action_end

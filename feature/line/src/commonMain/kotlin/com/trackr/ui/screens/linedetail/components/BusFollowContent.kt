@@ -1,9 +1,9 @@
 package com.trackr.ui.screens.linedetail.components
 
 import com.trackr.core.designsystem.coui.tapThroughWhileScrolling
-import com.itos.coui.shape.CouiCapsuleShape
-import com.itos.coui.shape.CouiShape
-import com.itos.coui.theme.CouiTheme
+import com.trackr.core.designsystem.compat.shape.CouiCapsuleShape
+import com.trackr.core.designsystem.compat.shape.CouiShape
+import com.trackr.core.designsystem.compat.theme.CouiTheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable

@@ -27,14 +27,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.itos.coui.layout.CouiPageDefaults
-import com.itos.coui.layout.Divider
-import com.itos.coui.layout.Footer
-import com.itos.coui.layout.Group
-import com.itos.coui.shape.CouiShape
-import com.itos.coui.text.CouiTextKind
-import com.itos.coui.text.Text as CouiText
-import com.itos.coui.theme.CouiTheme
+import com.trackr.core.designsystem.compat.layout.CouiPageDefaults
+import com.trackr.core.designsystem.compat.layout.Divider
+import com.trackr.core.designsystem.compat.layout.Footer
+import com.trackr.core.designsystem.compat.layout.Group
+import com.trackr.core.designsystem.compat.shape.CouiShape
+import com.trackr.core.designsystem.compat.text.CouiTextKind
+import com.trackr.core.designsystem.compat.text.Text as CouiText
+import com.trackr.core.designsystem.compat.theme.CouiTheme
 import com.trackr.core.designsystem.component.CouiPreference
 import com.trackr.core.designsystem.component.CouiSwitchPreference
 import com.trackr.core.designsystem.component.TrackrBottomActionBar

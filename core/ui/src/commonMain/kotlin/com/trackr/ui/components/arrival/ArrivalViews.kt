@@ -16,7 +16,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.itos.coui.theme.CouiTheme
+import com.trackr.core.designsystem.compat.theme.CouiTheme
 import com.trackr.core.designsystem.theme.TrackrTheme
 import com.trackr.core.designsystem.theme.numeral
 import com.trackr.core.domain.arrival.ArrivalDisplay

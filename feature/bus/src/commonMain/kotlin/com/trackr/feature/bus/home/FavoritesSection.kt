@@ -62,9 +62,9 @@ import com.trackr.core.designsystem.component.SegmentedOuterRadius
 import com.trackr.core.designsystem.component.TrackrChipTabItem
 import com.trackr.core.designsystem.component.TrackrChipTabRow
 import com.trackr.core.designsystem.coui.CouiMenuHost
-import com.itos.coui.menu.CouiMenuItem
-import com.itos.coui.menu.couiMenuAnchor
-import com.itos.coui.menu.rememberCouiMenuAnchor
+import com.trackr.core.designsystem.compat.menu.CouiMenuItem
+import com.trackr.core.designsystem.compat.menu.couiMenuAnchor
+import com.trackr.core.designsystem.compat.menu.rememberCouiMenuAnchor
 import com.trackr.core.designsystem.component.TrackrPillButton
 import com.trackr.core.designsystem.theme.MenuShape
 import com.trackr.core.designsystem.theme.TrackrShape
@@ -96,7 +96,7 @@ import com.trackr.feature.bus.resources.bus_station_icon
 import com.trackr.feature.bus.resources.bus_station_loading
 import com.trackr.feature.bus.resources.bus_station_not_found
 import com.trackr.ui.components.arrival.ArrivalTrailing
-import com.itos.coui.theme.CouiTheme
+import com.trackr.core.designsystem.compat.theme.CouiTheme
 import com.trackr.ui.components.arrival.LineBadge
 import com.trackr.ui.icons.TrackrIcons
 import org.jetbrains.compose.resources.stringResource

@@ -47,14 +47,14 @@ class AboutScreenTest {
         rule.onNodeWithText("zyoux").assertIsDisplayed()
         rule.onNodeWithText("为我发电").assertIsDisplayed()
         rule.onNodeWithText("UI").assertIsDisplayed()
-        rule.onNodeWithText("ItosEO/COUI-Kit").assertIsDisplayed()
+        rule.onNodeWithText("compose-miuix-ui/miuix").assertIsDisplayed()
         rule.onNodeWithText("5151561/Trackr").assertIsDisplayed()
         rule.onNodeWithText("原作者").assertIsDisplayed()
 
         rule.onNodeWithText("为我发电").performClick()
-        rule.onNodeWithText("ItosEO/COUI-Kit").performClick()
+        rule.onNodeWithText("compose-miuix-ui/miuix").performClick()
         rule.onNodeWithText("5151561/Trackr").performClick()
 
-        assertEquals(listOf(AFDIAN_URL, COUI_KIT_URL, PROJECT_URL), openedUris)
+        assertEquals(listOf(AFDIAN_URL, MIUIX_URL, PROJECT_URL), openedUris)
     }
 }

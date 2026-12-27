@@ -10,7 +10,7 @@ import com.trackr.core.designsystem.coui.DropdownMenuItem
 import com.trackr.core.designsystem.coui.DropdownMenuPopup
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import com.itos.coui.theme.CouiTheme
+import com.trackr.core.designsystem.compat.theme.CouiTheme
 import com.trackr.core.designsystem.coui.MenuDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable

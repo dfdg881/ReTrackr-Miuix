@@ -3,20 +3,20 @@
 package com.trackr.ui.screens.favoritesedit
 
 import com.trackr.core.designsystem.component.CouiPressIconButton
-import com.itos.coui.effect.couiButtonFeedback
-import com.itos.coui.icons.CouiIcons
-import com.itos.coui.layout.CouiPageDefaults
-import com.itos.coui.layout.Divider
-import com.itos.coui.shape.CouiShape
-import com.itos.coui.text.CouiTextKind
-import com.itos.coui.text.Text as CouiText
+import com.trackr.core.designsystem.compat.effect.couiButtonFeedback
+import com.trackr.core.designsystem.compat.icons.CouiIcons
+import com.trackr.core.designsystem.compat.layout.CouiPageDefaults
+import com.trackr.core.designsystem.compat.layout.Divider
+import com.trackr.core.designsystem.compat.shape.CouiShape
+import com.trackr.core.designsystem.compat.text.CouiTextKind
+import com.trackr.core.designsystem.compat.text.Text as CouiText
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.ui.semantics.Role
 import com.trackr.core.designsystem.coui.CouiMenuHost
 import com.trackr.core.designsystem.coui.CouiRuntime
-import com.itos.coui.menu.rememberCouiMenuAnchor
-import com.itos.coui.menu.couiMenuAnchor
-import com.itos.coui.menu.CouiMenuItem
+import com.trackr.core.designsystem.compat.menu.rememberCouiMenuAnchor
+import com.trackr.core.designsystem.compat.menu.couiMenuAnchor
+import com.trackr.core.designsystem.compat.menu.CouiMenuItem
 import com.trackr.core.designsystem.component.TrackrBackButton
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
@@ -52,7 +52,7 @@ import com.trackr.core.designsystem.coui.IconButton
 import androidx.compose.material3.MaterialTheme
 import com.trackr.core.designsystem.coui.OutlinedTextField
 import com.trackr.core.designsystem.coui.Scaffold
-import com.itos.coui.theme.CouiTheme
+import com.trackr.core.designsystem.compat.theme.CouiTheme
 import com.trackr.core.designsystem.coui.SnackbarHost
 import com.trackr.core.designsystem.coui.SnackbarHostState
 import com.trackr.core.designsystem.coui.Surface

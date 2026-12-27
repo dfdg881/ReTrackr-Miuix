@@ -23,13 +23,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
-import com.itos.coui.icon.Icon as CouiIcon
-import com.itos.coui.icons.CouiIcons
-import com.itos.coui.menu.CouiMenuDefaults
-import com.itos.coui.menu.CouiMenuItem
-import com.itos.coui.menu.Menu as CouiMenu
-import com.itos.coui.sheet.CouiSheetButton
-import com.itos.coui.theme.CouiTheme
+import com.trackr.core.designsystem.compat.icon.Icon as CouiIcon
+import com.trackr.core.designsystem.compat.icons.CouiIcons
+import com.trackr.core.designsystem.compat.menu.CouiMenuDefaults
+import com.trackr.core.designsystem.compat.menu.CouiMenuItem
+import com.trackr.core.designsystem.compat.menu.Menu as CouiMenu
+import com.trackr.core.designsystem.compat.sheet.CouiSheetButton
+import com.trackr.core.designsystem.compat.theme.CouiTheme
 import com.trackr.core.designsystem.component.TrackrBottomSheet
 import com.trackr.core.designsystem.coui.Checkbox
 import com.trackr.core.designsystem.coui.CouiRuntime

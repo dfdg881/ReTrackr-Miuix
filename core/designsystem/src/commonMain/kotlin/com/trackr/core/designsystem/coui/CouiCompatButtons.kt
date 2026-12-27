@@ -23,13 +23,13 @@ import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.itos.coui.button.Button as CouiButton
-import com.itos.coui.button.CouiButtonColors
-import com.itos.coui.button.CouiButtonDefaults
-import com.itos.coui.button.CouiButtonStyle
-import com.itos.coui.dialog.CouiDialogDefaults
-import com.itos.coui.shape.CouiCapsuleShape
-import com.itos.coui.theme.CouiTheme
+import com.trackr.core.designsystem.compat.button.Button as CouiButton
+import com.trackr.core.designsystem.compat.button.CouiButtonColors
+import com.trackr.core.designsystem.compat.button.CouiButtonDefaults
+import com.trackr.core.designsystem.compat.button.CouiButtonStyle
+import com.trackr.core.designsystem.compat.dialog.CouiDialogDefaults
+import com.trackr.core.designsystem.compat.shape.CouiCapsuleShape
+import com.trackr.core.designsystem.compat.theme.CouiTheme
 
 /** 兼容层按钮配色：未指定（Unspecified）的角色由 COUI-Kit 按当前主题 / 按钮层级取默认值。 */
 @Immutable

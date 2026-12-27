@@ -17,9 +17,9 @@ import com.trackr.core.designsystem.resources.ic_arrow_drop_down
 import com.trackr.core.ui.resources.Res as UiRes
 import com.trackr.core.ui.resources.ui_sort_default
 import com.trackr.core.ui.resources.ui_sort_line_name
-import com.itos.coui.menu.CouiMenuItem
-import com.itos.coui.menu.couiMenuAnchor
-import com.itos.coui.menu.rememberCouiMenuAnchor
+import com.trackr.core.designsystem.compat.menu.CouiMenuItem
+import com.trackr.core.designsystem.compat.menu.couiMenuAnchor
+import com.trackr.core.designsystem.compat.menu.rememberCouiMenuAnchor
 import com.trackr.core.designsystem.coui.CouiMenuHost
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource

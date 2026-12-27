@@ -1,9 +1,9 @@
 package com.trackr.core.designsystem.coui
 
 import androidx.compose.ui.graphics.Color
-import com.itos.coui.button.CouiButtonColors
-import com.itos.coui.button.CouiButtonStyle
-import com.itos.coui.dialog.CouiDialogDefaults
+import com.trackr.core.designsystem.compat.button.CouiButtonColors
+import com.trackr.core.designsystem.compat.button.CouiButtonStyle
+import com.trackr.core.designsystem.compat.dialog.CouiDialogDefaults
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Test

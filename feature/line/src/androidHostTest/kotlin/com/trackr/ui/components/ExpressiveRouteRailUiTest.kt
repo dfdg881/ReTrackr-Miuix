@@ -7,8 +7,8 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.graphics.Color
-import com.itos.coui.theme.CouiColor
-import com.itos.coui.theme.CouiPresets
+import com.trackr.core.designsystem.compat.theme.CouiColor
+import com.trackr.core.designsystem.compat.theme.CouiPresets
 import com.trackr.core.designsystem.theme.TrackrTheme
 import com.trackr.core.model.BusStop
 import com.trackr.core.model.LiveBus

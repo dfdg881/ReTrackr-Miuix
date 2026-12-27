@@ -10,7 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
-import com.itos.coui.sheet.CouiSheetButton
+import com.trackr.core.designsystem.compat.sheet.CouiSheetButton
 import com.trackr.core.designsystem.coui.BottomSheetDefaults
 import com.trackr.core.designsystem.coui.ModalBottomSheet
 import com.trackr.core.designsystem.coui.SheetState

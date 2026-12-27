@@ -5,8 +5,8 @@ import androidx.compose.material3.Shapes
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.itos.coui.shape.CouiCapsuleShape
-import com.itos.coui.shape.CouiShape
+import com.trackr.core.designsystem.compat.shape.CouiCapsuleShape
+import com.trackr.core.designsystem.compat.shape.CouiShape
 
 /**
  * COUI（ColorOS 17）圆角阶梯：组件形状改用连续曲率 squircle（[CouiShape]），胶囊用 [CouiCapsuleShape]。

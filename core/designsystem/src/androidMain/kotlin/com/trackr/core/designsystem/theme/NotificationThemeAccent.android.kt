@@ -9,7 +9,7 @@ import androidx.compose.ui.graphics.toArgb
 import com.trackr.core.model.SystemThemeSeed
 import com.trackr.core.model.ThemeColorSource
 import com.trackr.core.model.ThemeColors
-import com.itos.coui.theme.CouiPresets
+import com.trackr.core.designsystem.compat.theme.CouiPresets
 
 /**
  * 实时通知（流体云 / 实时活动）用的主题色快照，ARGB 整数，方便通知和厂商协议直接用。

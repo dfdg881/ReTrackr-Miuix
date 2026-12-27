@@ -5,9 +5,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
-import com.materialkolor.PaletteStyle
-import com.materialkolor.dynamicColorScheme
-import com.materialkolor.dynamiccolor.ColorSpec
 import com.trackr.core.model.SystemThemeSeed
 import com.trackr.core.model.ThemeColorSource
 import com.trackr.core.model.ThemeColorStyle
@@ -40,12 +37,7 @@ fun themeSeedColor(colors: ThemeColors, system: SystemThemeColors?): Color = whe
 
 /** The same MCU spec as the approved mockup; all nine styles use the actual palette algorithm. */
 fun generatedThemeColorScheme(seed: Color, style: ThemeColorStyle, dark: Boolean): ColorScheme =
-    dynamicColorScheme(
-        seedColor = seed,
-        isDark = dark,
-        style = PaletteStyle.valueOf(style.name),
-        specVersion = ColorSpec.SpecVersion.SPEC_2021,
-    ).withCardSurfaces(dark)
+    generatedColorScheme(seed, style, dark).withCardSurfaces(dark)
 
 /**
  * 把「页面」和「卡片」重新绑到容器色阶上。

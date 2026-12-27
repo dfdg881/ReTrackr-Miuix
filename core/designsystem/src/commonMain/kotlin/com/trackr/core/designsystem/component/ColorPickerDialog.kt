@@ -19,10 +19,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.IntOffset
-import com.itos.coui.shape.CouiCapsuleShape
-import com.itos.coui.shape.CouiShape
+import com.trackr.core.designsystem.compat.shape.CouiCapsuleShape
+import com.trackr.core.designsystem.compat.shape.CouiShape
 import androidx.compose.ui.Alignment
-import com.itos.coui.theme.CouiTheme
+import com.trackr.core.designsystem.compat.theme.CouiTheme
 import com.trackr.core.designsystem.coui.AlertDialog
 import com.trackr.core.designsystem.coui.OutlinedTextField
 import com.trackr.core.designsystem.coui.Surface

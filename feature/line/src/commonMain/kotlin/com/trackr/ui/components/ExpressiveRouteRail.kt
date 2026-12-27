@@ -1,9 +1,9 @@
 package com.trackr.ui.components
 
-import com.itos.coui.shape.CouiShape
-import com.itos.coui.theme.CouiColor
-import com.itos.coui.theme.CouiPresets
-import com.itos.coui.theme.CouiTheme
+import com.trackr.core.designsystem.compat.shape.CouiShape
+import com.trackr.core.designsystem.compat.theme.CouiColor
+import com.trackr.core.designsystem.compat.theme.CouiPresets
+import com.trackr.core.designsystem.compat.theme.CouiTheme
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat

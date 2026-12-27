@@ -1,6 +1,6 @@
 package com.trackr.ui.screens.me
 
-import com.itos.coui.shape.CouiShape
+import com.trackr.core.designsystem.compat.shape.CouiShape
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth

@@ -1,7 +1,7 @@
 package com.trackr.ui.components
 
-import com.itos.coui.shape.CouiShape
-import com.itos.coui.theme.CouiTheme
+import com.trackr.core.designsystem.compat.shape.CouiShape
+import com.trackr.core.designsystem.compat.theme.CouiTheme
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background

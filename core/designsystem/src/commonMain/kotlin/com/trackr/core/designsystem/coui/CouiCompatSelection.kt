@@ -29,13 +29,13 @@ import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.unit.dp
-import com.itos.coui.checkbox.Checkbox as CouiCheckbox
-import com.itos.coui.checkbox.CouiCheckboxDefaults
-import com.itos.coui.effect.couiButtonFeedback
-import com.itos.coui.shape.CouiCapsuleShape
-import com.itos.coui.switch.Switch as CouiSwitch
-import com.itos.coui.theme.CouiTheme
-import com.itos.coui.theme.LocalCouiContentColor
+import com.trackr.core.designsystem.compat.checkbox.Checkbox as CouiCheckbox
+import com.trackr.core.designsystem.compat.checkbox.CouiCheckboxDefaults
+import com.trackr.core.designsystem.compat.effect.couiButtonFeedback
+import com.trackr.core.designsystem.compat.shape.CouiCapsuleShape
+import com.trackr.core.designsystem.compat.switch.Switch as CouiSwitch
+import com.trackr.core.designsystem.compat.theme.CouiTheme
+import com.trackr.core.designsystem.compat.theme.LocalCouiContentColor
 import com.trackr.core.designsystem.component.rememberToggleHaptic
 
 @Immutable

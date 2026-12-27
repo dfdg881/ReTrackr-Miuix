@@ -7,7 +7,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.test.core.app.ApplicationProvider
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import com.trackr.core.model.*
-import com.itos.coui.theme.CouiPresets
+import com.trackr.core.designsystem.compat.theme.CouiPresets
 import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test

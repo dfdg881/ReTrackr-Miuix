@@ -4,11 +4,11 @@ package com.trackr.ui.screens.routedetail
 
 import com.trackr.core.designsystem.coui.tapThroughWhileScrolling
 import com.trackr.core.designsystem.coui.CouiMenuHost
-import com.itos.coui.menu.rememberCouiMenuAnchor
-import com.itos.coui.menu.couiMenuAnchor
-import com.itos.coui.menu.CouiMenuItem
+import com.trackr.core.designsystem.compat.menu.rememberCouiMenuAnchor
+import com.trackr.core.designsystem.compat.menu.couiMenuAnchor
+import com.trackr.core.designsystem.compat.menu.CouiMenuItem
 import com.trackr.core.designsystem.component.TrackrBackButton
-import com.itos.coui.shape.CouiShape
+import com.trackr.core.designsystem.compat.shape.CouiShape
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -42,7 +42,7 @@ import com.trackr.core.designsystem.coui.IconButton
 import androidx.compose.material3.MaterialTheme
 import com.trackr.core.designsystem.coui.OutlinedTextField
 import com.trackr.core.designsystem.coui.Scaffold
-import com.itos.coui.theme.CouiTheme
+import com.trackr.core.designsystem.compat.theme.CouiTheme
 import com.trackr.core.designsystem.coui.Surface
 import androidx.compose.material3.Text
 import com.trackr.core.designsystem.coui.TextButton

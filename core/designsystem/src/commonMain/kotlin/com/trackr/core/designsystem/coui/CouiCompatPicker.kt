@@ -25,10 +25,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import com.itos.coui.picker.CouiPickerDefaults
-import com.itos.coui.picker.WheelPicker
-import com.itos.coui.picker.couiPickerSelectionLines
-import com.itos.coui.theme.CouiTheme
+import com.trackr.core.designsystem.compat.picker.CouiPickerDefaults
+import com.trackr.core.designsystem.compat.picker.WheelPicker
+import com.trackr.core.designsystem.compat.picker.couiPickerSelectionLines
+import com.trackr.core.designsystem.compat.theme.CouiTheme
 
 /** COUI 时间选择状态：保留 M3 `rememberTimePickerState` 的调用形态与 `hour` / `minute` 字段。 */
 @Stable

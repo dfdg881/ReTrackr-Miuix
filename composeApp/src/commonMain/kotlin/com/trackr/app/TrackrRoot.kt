@@ -40,11 +40,11 @@ import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.compose.foundation.background
-import com.itos.coui.icons.CouiIcons
-import com.itos.coui.menu.ProvideCouiMenuBackdrop
-import com.itos.coui.navigation3.CouiBackPreset
-import com.itos.coui.navigation3.PredictiveBackNavDisplay
-import com.itos.coui.theme.CouiTheme
+import com.trackr.core.designsystem.compat.icons.CouiIcons
+import com.trackr.core.designsystem.compat.menu.ProvideCouiMenuBackdrop
+import com.trackr.core.designsystem.compat.navigation3.CouiBackPreset
+import com.trackr.core.designsystem.compat.navigation3.PredictiveBackNavDisplay
+import com.trackr.core.designsystem.compat.theme.CouiTheme
 import com.trackr.core.designsystem.coui.AlertDialog
 import com.trackr.core.designsystem.coui.Scaffold
 import com.trackr.core.designsystem.coui.TextButton

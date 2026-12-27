@@ -52,8 +52,8 @@ sealed interface AboutEvent {
 /** 项目主页 */
 const val PROJECT_URL: String = "https://github.com/5151561/Trackr"
 
-/** COUI-Kit UI 库主页 */
-const val COUI_KIT_URL: String = "https://github.com/ItosEO/COUI-Kit"
+/** Miuix UI 库主页 */
+const val MIUIX_URL: String = "https://github.com/compose-miuix-ui/miuix"
 
 /** 爱发电主页 */
 const val AFDIAN_URL: String = "https://afdian.com/a/zyoux"

@@ -10,7 +10,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import com.itos.coui.icons.CouiIcons
+import com.trackr.core.designsystem.compat.icons.CouiIcons
 import com.trackr.core.designsystem.coui.AlertDialog
 import com.trackr.core.designsystem.resources.Res
 import com.trackr.core.designsystem.resources.ic_alarm

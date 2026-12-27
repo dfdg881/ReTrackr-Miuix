@@ -1,9 +1,9 @@
 package com.trackr.ui.screens.linedetail.components
 
-import com.itos.coui.layout.Divider as CouiDivider
-import com.itos.coui.shape.CouiCapsuleShape
-import com.itos.coui.text.CouiTextKind
-import com.itos.coui.theme.CouiTheme
+import com.trackr.core.designsystem.compat.layout.Divider as CouiDivider
+import com.trackr.core.designsystem.compat.shape.CouiCapsuleShape
+import com.trackr.core.designsystem.compat.text.CouiTextKind
+import com.trackr.core.designsystem.compat.theme.CouiTheme
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween

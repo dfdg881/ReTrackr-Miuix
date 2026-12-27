@@ -1,6 +1,6 @@
 package com.trackr.feature.bus.citypicker
 
-import com.itos.coui.icons.CouiIcons
+import com.trackr.core.designsystem.compat.icons.CouiIcons
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Spring
@@ -69,7 +69,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.itos.coui.theme.CouiTheme
+import com.trackr.core.designsystem.compat.theme.CouiTheme
 import com.trackr.core.designsystem.component.DataSourceBadgeStyle
 import com.trackr.core.designsystem.component.TrackrBottomSheet
 import com.trackr.core.designsystem.component.couiPressScale

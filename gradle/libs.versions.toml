@@ -51,12 +51,12 @@ atomicfu = "0.33.0"
 # DataStore 的 Okio 存储（:core:datastore 的追踪会话 JSON 文件用）
 okio = "3.19.0"
 
-materialKolor = "5.0.1"
-# COUI-Kit（ColorOS 17 风格 Compose 组件与效果库），coui / coui-material3 / coui-icons 必须同版本
-coui = "17.0.2"
+materialKolor = "6.1.0"
+# Miuix（小米 HyperOS 风格 Compose Multiplatform UI 库）；Android 10（API 29）及以上可用
+miuix = "0.9.5-rc06"
 
 [libraries]
-material-kolor = { module = "com.materialkolor:material-kolor", version.ref = "materialKolor" }
+material-color-utilities = { module = "com.materialkolor:material-color-utilities", version.ref = "materialKolor" }
 amap-search = { group = "com.amap.api", name = "3dmap-location-search", version.ref = "amap3dBundle" }
 androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -120,9 +120,8 @@ jetbrains-lifecycle-viewmodel-savedstate = { group = "org.jetbrains.androidx.lif
 
 # ---- 预留：重构计划后续步骤使用，暂不应用 ----
 # Koin（第 3 步起）
-coui = { group = "io.github.itoseo", name = "coui", version.ref = "coui" }
-coui-material3 = { group = "io.github.itoseo", name = "coui-material3", version.ref = "coui" }
-coui-icons = { group = "io.github.itoseo", name = "coui-icons", version.ref = "coui" }
+miuix-ui = { group = "top.yukonga.miuix.kmp", name = "miuix-ui", version.ref = "miuix" }
+miuix-icons-symbol = { group = "top.yukonga.miuix.kmp", name = "miuix-icons-symbol", version.ref = "miuix" }
 koin-bom = { group = "io.insert-koin", name = "koin-bom", version.ref = "koin" }
 koin-core = { group = "io.insert-koin", name = "koin-core" }
 koin-android = { group = "io.insert-koin", name = "koin-android" }

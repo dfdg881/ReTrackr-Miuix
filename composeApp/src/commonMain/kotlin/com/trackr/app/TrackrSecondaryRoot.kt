@@ -20,10 +20,10 @@ import androidx.navigation3.runtime.rememberDecoratedNavEntries
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.runtime.result.rememberResultEventBus
 import androidx.navigation3.runtime.result.rememberResultEventBusNavEntryDecorator
-import com.itos.coui.menu.ProvideCouiMenuBackdrop
-import com.itos.coui.navigation3.CouiBackPreset
-import com.itos.coui.navigation3.PredictiveBackNavDisplay
-import com.itos.coui.theme.CouiTheme
+import com.trackr.core.designsystem.compat.menu.ProvideCouiMenuBackdrop
+import com.trackr.core.designsystem.compat.navigation3.CouiBackPreset
+import com.trackr.core.designsystem.compat.navigation3.PredictiveBackNavDisplay
+import com.trackr.core.designsystem.compat.theme.CouiTheme
 import com.trackr.core.designsystem.theme.TrackrTheme
 import com.trackr.core.model.UiMode
 import com.trackr.core.navigation.ElderRoutes

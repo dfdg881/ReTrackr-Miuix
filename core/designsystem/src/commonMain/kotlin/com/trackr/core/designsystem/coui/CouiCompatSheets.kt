@@ -36,15 +36,14 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.SecureFlagPolicy
-import com.itos.coui.dialog.CouiDialogDefaults
-import com.itos.coui.menu.rememberCouiWindowBackdrop
-import com.itos.coui.shape.CouiShape
-import com.itos.coui.sheet.BottomSheet as CouiBottomSheet
-import com.itos.coui.sheet.CouiSheetButton
-import com.itos.coui.sheet.CouiSheetDefaults
-import com.itos.coui.text.CouiTextKind
-import com.itos.coui.text.Text as CouiText
-import com.itos.coui.theme.CouiTheme
+import com.trackr.core.designsystem.compat.dialog.CouiDialogDefaults
+import com.trackr.core.designsystem.compat.shape.CouiShape
+import com.trackr.core.designsystem.compat.sheet.BottomSheet as CouiBottomSheet
+import com.trackr.core.designsystem.compat.sheet.CouiSheetButton
+import com.trackr.core.designsystem.compat.sheet.CouiSheetDefaults
+import com.trackr.core.designsystem.compat.text.CouiTextKind
+import com.trackr.core.designsystem.compat.text.Text as CouiText
+import com.trackr.core.designsystem.compat.theme.CouiTheme
 
 /** 兼容 M3 `SheetValue` 的取值；COUI 面板只有收起 / 展开两态（半展开按展开处理）。 */
 enum class SheetValue {
@@ -255,13 +254,6 @@ fun ModalBottomSheet(
         baseColors
     }
     val hasToolbar = title != null || closeLabel != null || doneLabel != null || trailingButton != null
-    // 主机测试关闭模糊材质（本地图形后端跑不了 AGSL），真机走 COUI 默认模糊材质
-    val windowBackdrop = rememberCouiWindowBackdrop()
-    val material = if (
-        !robolectric && CouiDialogDefaults.isMaterialSupported() && windowBackdrop != null
-    ) {
-        CouiSheetDefaults.material(dark)
-    } else null
     if (robolectric && hasToolbar) {
         // 主机测试：无着色器的同布局工具栏（左关闭 / 居中标题 / 右完成）叠在正文上方
         CompositionLocalProvider(LocalSheetDismissAction provides dismissWithAnimation) {
@@ -377,7 +369,7 @@ fun ModalBottomSheet(
             draggable = true,
             dismissOnClickOutside = true,
             colors = resolvedColors,
-            material = material,
+            material = null,
             showDragHandle = true,
             scrollableContent = false,
             leadingButton = leading,

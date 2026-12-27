@@ -142,8 +142,8 @@
 
 - JDK 21
 - Android Studio 最新稳定版（需支持 AGP 9.5）
-- Android 8.0（API 26）及以上设备
-- `compileSdk 37` / `targetSdk 36` / `minSdk 26`
+- Android 10（API 29）及以上设备
+- `compileSdk 37.2` / `targetSdk 36` / `minSdk 29`（UI：Miuix）
 
 ### 常用命令
 

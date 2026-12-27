@@ -1,7 +1,7 @@
 package com.trackr.ui.screens.routeplan.panel
 
-import com.itos.coui.shape.CouiShape
-import com.itos.coui.theme.CouiTheme
+import com.trackr.core.designsystem.compat.shape.CouiShape
+import com.trackr.core.designsystem.compat.theme.CouiTheme
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
