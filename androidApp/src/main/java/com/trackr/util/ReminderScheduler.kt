@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.provider.Settings
 import android.util.Log
 import androidx.core.app.AlarmManagerCompat
@@ -64,6 +65,8 @@ class ReminderAlarmScheduler(
          * 供 UI 设置提醒时判断是否需要引导用户开启「闹钟和提醒」权限。
          */
         fun canScheduleExact(context: Context): Boolean {
+            // canScheduleExactAlarms() 是 Android 12（API 31）才有的方法，低版本直接调用会抛 NoSuchMethodError
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return true
             val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return false
             return alarmManager.canScheduleExactAlarms()
         }
@@ -216,7 +219,12 @@ class ReminderAlarmScheduler(
             val pendingIntent = createPendingIntent(context, reminder.id)
 
             try {
-                val exact = alarmManager.canScheduleExactAlarms()
+                // 同上：Android 12 以下一律按精确闹钟可用处理（无需授权）
+                val exact = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    alarmManager.canScheduleExactAlarms()
+                } else {
+                    true
+                }
                 if (exact) {
                     AlarmManagerCompat.setExactAndAllowWhileIdle(
                         alarmManager,

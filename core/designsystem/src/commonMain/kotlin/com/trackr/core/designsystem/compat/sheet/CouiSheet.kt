@@ -10,8 +10,13 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -114,6 +119,10 @@ fun BottomSheet(
         onDismissRequest = onDismissRequest,
         properties = DialogProperties(
             usePlatformDefaultWidth = false,
+            // 与原版 COUI 一致：Dialog 窗口铺满全屏（含状态栏 / 导航栏区域），
+            // 否则窗口会被系统栏内缩，再叠加 navigationBarsPadding 会在面板底部出现一条空白，
+            // 并露出底下 Activity 的底栏。
+            decorFitsSystemWindows = false,
             dismissOnBackPress = true,
             dismissOnClickOutside = false,
         ),
@@ -139,8 +148,13 @@ fun BottomSheet(
                     .widthIn(max = CouiSheetDefaults.maxWidth)
                     .clip(shape)
                     .background(colors.surface, shape)
-                    .navigationBarsPadding()
-                    .imePadding(),
+                    // 与原版 COUI 一致：取导航栏与输入法底部 inset 的并集（不是相加），
+                    // 避免软键盘弹出时导航栏高度被重复计算，面板底部多出一条空白。
+                    .windowInsetsPadding(
+                        WindowInsets.navigationBars
+                            .union(WindowInsets.ime)
+                            .only(WindowInsetsSides.Bottom)
+                    ),
             ) {
                 if (showDragHandle) {
                     Box(

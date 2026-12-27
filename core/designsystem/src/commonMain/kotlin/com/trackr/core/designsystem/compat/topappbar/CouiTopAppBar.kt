@@ -294,21 +294,30 @@ fun CollapsingTopAppBar(
             .background(backgroundColor)
             .windowInsetsPadding(WindowInsets.statusBars),
     ) {
-        if (title.isNotEmpty() && fraction < 1f) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(titleHeight * (1f - fraction))
-                    .padding(horizontal = CouiCollapsingAppBarDefaults.titleStart),
-                contentAlignment = Alignment.BottomStart,
-            ) {
-                Text(
-                    text = title,
-                    kind = CouiTextKind.HomeTitle,
-                    color = color,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
+        // 始终为折叠大标题预留高度：首页把 title 传空、由外层 CityTitleOverlay 一体化绘制标题与箭头，
+        // 这里若不留白，顶栏高度只剩搜索栏 64dp，标题会压住搜索栏和列表第一行（收藏栏）。
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(titleHeight * (1f - fraction)),
+            contentAlignment = Alignment.BottomStart,
+        ) {
+            if (title.isNotEmpty() && fraction < 1f) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = CouiCollapsingAppBarDefaults.titleStart)
+                        .padding(bottom = CouiCollapsingAppBarDefaults.titleBottom),
+                    contentAlignment = Alignment.BottomStart,
+                ) {
+                    Text(
+                        text = title,
+                        kind = CouiTextKind.HomeTitle,
+                        color = color,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
             }
         }
         content()
