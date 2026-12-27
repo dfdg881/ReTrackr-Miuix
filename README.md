@@ -253,7 +253,7 @@ AMAP_WEB_KEY=你的 Web 服务 Key
 
 **注册 Key 时填什么**
 
-- 包名：`com.zyoux.trackr`（debug 包带 `.debug` 后缀，为 `com.zyoux.trackr.debug`）。
+- 包名：`com.zyoux.trackr.miuix`（debug 包带 `.debug` 后缀，为 `com.zyoux.trackr.miuix.debug`）。
 - SHA-1：在路线规划页点「诊断信息」可以直接复制当前安装包的包名和签名 SHA-1。开源分发的 APK 签名固定，所有人用同一组包名 + SHA-1；自己从源码编译的人签名不同，需要按自己构建的 SHA-1 另注册一个 Key。
 
 ### 初始化顺序

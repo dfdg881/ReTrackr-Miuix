@@ -3,7 +3,7 @@ import java.io.RandomAccessFile
 import java.util.Properties
 
 // 约定插件 trackr.android.application（build-logic/convention）统一配置：
-// compileSdk 37 / minSdk 31 / targetSdk 36、JDK 21 工具链、Java 17 字节码、单元测试（含 Android 资源、2 GB 堆），
+// compileSdk 37.2 / minSdk 29 / targetSdk 36、JDK 21 工具链、Java 17 字节码、单元测试（含 Android 资源、2 GB 堆），
 // 以及 Compose 编译器的稳定性配置与 reports（./gradlew :androidApp:compileReleaseKotlin -PcomposeReports --rerun）。
 plugins {
     alias(libs.plugins.trackr.android.application)
@@ -25,7 +25,7 @@ fun localOrEnv(name: String): String =
     System.getenv(name)?.trim().orEmpty().ifBlank { localProperties.getProperty(name, "").trim() }
 
 // 高德 Android 平台 Key：与「PackageName + 签名 SHA-1」绑定。
-// debug 的 PackageName 带 .debug 后缀，需在高德控制台为该包名配置对应的 Android Key。
+// debug 的 PackageName 带 .debug 后缀（com.zyoux.trackr.miuix.debug），需在高德控制台为该包名配置对应的 Android Key。
 val amapAndroidKeyFallback = localOrEnv("AMAP_ANDROID_KEY")
 // 可分别配置 debug / release 的 Android Key，未配置时回落到通用值。
 val amapAndroidKeyDebug = localOrEnv("AMAP_ANDROID_KEY_DEBUG").ifBlank { amapAndroidKeyFallback }
@@ -41,7 +41,7 @@ android {
     namespace = "com.trackr"
 
     defaultConfig {
-        applicationId = "com.zyoux.trackr"
+        applicationId = "com.zyoux.trackr.miuix"
         versionCode = appVersionCode
         versionName = appVersionName
 
@@ -240,8 +240,8 @@ tasks.register("amapKeyStatus") {
             |  AMAP_WEB_KEY              : ${state(amapWebServiceKey)}
             |
             |包名（提交到高德开放平台时填写）
-            |  debug   : com.zyoux.trackr.debug
-            |  release : com.zyoux.trackr
+            |  debug   : com.zyoux.trackr.miuix.debug
+            |  release : com.zyoux.trackr.miuix
             |
             |debug / release 包名不同，请分别配置匹配包名和签名 SHA-1 的 Android Key。
             |签名 SHA-1 可在 App 内「配置 Key」弹窗一键复制。

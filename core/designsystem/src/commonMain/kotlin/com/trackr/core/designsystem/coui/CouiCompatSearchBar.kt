@@ -3,6 +3,7 @@ package com.trackr.core.designsystem.coui
 import android.content.res.Configuration
 import android.graphics.Paint
 import android.graphics.Typeface
+import android.os.Build
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.core.Animatable
@@ -299,7 +300,13 @@ private fun BoxScope.CityTitleOverlay(
     val view = LocalView.current
     val baseTitleStyle = rememberCouiTextStyle(CouiTextKind.HomeTitle)
     val titleStyle = remember(baseTitleStyle, configuration) {
-        val adjustment = configuration.fontWeightAdjustment
+        // Configuration.fontWeightAdjustment 是 Android 12（API 31）才加入的字段（FONT_WEIGHT_ADJUSTMENT_UNDEFINED
+        // 为 Int.MAX_VALUE）；低版本直接读取会抛 NoSuchFieldError（R8 混淆后表现为启动闪退），必须先做版本守卫。
+        val adjustment = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            configuration.fontWeightAdjustment
+        } else {
+            Configuration.FONT_WEIGHT_ADJUSTMENT_UNDEFINED
+        }
         if (adjustment == Configuration.FONT_WEIGHT_ADJUSTMENT_UNDEFINED || adjustment == 0) {
             baseTitleStyle
         } else {

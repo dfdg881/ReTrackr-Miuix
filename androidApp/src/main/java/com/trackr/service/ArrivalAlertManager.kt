@@ -487,8 +487,14 @@ class ArrivalAlertNotifier(
     }
 
     private fun getVibrator(context: Context): Vibrator? {
-        val manager = context.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as? VibratorManager
-        return manager?.defaultVibrator
+        // VibratorManager 是 Android 12（API 31）才有的服务；低版本直接按名字取会返回 null，
+        // 导致 Android 10 上到站提醒完全不振动，这里按版本回落到旧的 VIBRATOR_SERVICE。
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            (context.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as? VibratorManager)?.defaultVibrator
+        } else {
+            @Suppress("DEPRECATION")
+            context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
+        }
     }
 
     companion object {
