@@ -1,26 +1,41 @@
 pluginManagement {
     // 约定插件：trackr.android.application / trackr.kmp.library / trackr.kmp.compose / trackr.kmp.feature
     includeBuild("build-logic")
+    // GitHub Actions 等海外 CI 上国内镜像不可达或被拒，官方仓库优先；本地仍镜像优先加速
+    val ciOfficialFirst = System.getenv("CI") == "true" || System.getenv("GITHUB_ACTIONS") == "true"
     repositories {
-        // 国内镜像优先（加速插件下载），官方仓库兜底
+        if (ciOfficialFirst) {
+            google()
+            mavenCentral()
+            gradlePluginPortal()
+        }
         maven("https://maven.aliyun.com/repository/gradle-plugin")
         maven("https://maven.aliyun.com/repository/google")
         maven("https://maven.aliyun.com/repository/public")
-        google()
-        mavenCentral()
-        gradlePluginPortal()
+        if (!ciOfficialFirst) {
+            google()
+            mavenCentral()
+            gradlePluginPortal()
+        }
     }
 }
 
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    val ciOfficialFirst = System.getenv("CI") == "true" || System.getenv("GITHUB_ACTIONS") == "true"
     repositories {
-        // 国内镜像优先（阿里云 + 腾讯云），未命中或同步延迟时自动回落到官方仓库
+        if (ciOfficialFirst) {
+            google()
+            mavenCentral()
+        }
+        // 国内镜像（阿里云 + 腾讯云），本地优先；CI 上仅作兜底
         maven("https://maven.aliyun.com/repository/google")
         maven("https://maven.aliyun.com/repository/public")
         maven("https://mirrors.cloud.tencent.com/nexus/repository/maven-public/")
-        google()
-        mavenCentral()
+        if (!ciOfficialFirst) {
+            google()
+            mavenCentral()
+        }
     }
 }
 
