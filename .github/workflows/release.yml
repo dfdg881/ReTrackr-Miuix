@@ -4,11 +4,11 @@ name: Build, Sign & Release
 # 1. 推送 v* 标签（推荐）：git tag v2.1.1 && git push origin v2.1.1
 # 2. 手动运行：Actions -> Build, Sign & Release -> Run workflow
 #
-# 必需 Secrets（Settings -> Secrets and variables -> Actions）：
-#   RELEASE_KEYSTORE_BASE64  发布签名 keystore（.jks，base64 编码）：base64 -w0 release.jks
-#   RELEASE_STORE_PASSWORD   keystore 密码
-#   RELEASE_KEY_ALIAS        key alias
-#   RELEASE_KEY_PASSWORD     key 密码
+# 必需的单个 Secret（Settings -> Secrets and variables -> Actions）：
+#   RELEASE_SIGNING_CONFIG_B64
+#     整个签名配置 JSON 的 base64：
+#     {"keystoreBase64":"<jks 的 base64>","storePassword":"...","keyAlias":"...","keyPassword":"..."}
+#     workflow 会自动还原 keystore 并注入 RELEASE_STORE_FILE 等 4 个构建变量。
 # 可选 Secrets（高德地图 Key；不配置也能构建，只是地图与算路不可用）：
 #   AMAP_ANDROID_KEY_RELEASE / AMAP_ANDROID_KEY_DEBUG / AMAP_WEB_KEY
 
@@ -94,37 +94,39 @@ jobs:
 
       - name: Prepare signing keystore
         env:
-          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
-          RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
-          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
-          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+          RELEASE_SIGNING_CONFIG_B64: ${{ secrets.RELEASE_SIGNING_CONFIG_B64 }}
         run: |
           set -euo pipefail
-          missing=0
-          for name in RELEASE_KEYSTORE_BASE64 RELEASE_STORE_PASSWORD RELEASE_KEY_ALIAS RELEASE_KEY_PASSWORD; do
-            if [ -z "${!name}" ]; then
-              echo "::error::缺少必需的 repository secret：${name}"
-              missing=1
-            fi
-          done
-          if [ "$missing" -ne 0 ]; then
-            echo "请在仓库 Settings -> Secrets and variables -> Actions 中配置发布签名信息（详见本工作流顶部注释）。"
+          if [ -z "$RELEASE_SIGNING_CONFIG_B64" ]; then
+            echo "::error::缺少必需的 repository secret：RELEASE_SIGNING_CONFIG_B64"
+            echo "请把签名配置 JSON 做 base64 后填入该 Secret（格式见本工作流顶部注释）。"
             exit 1
           fi
 
           mkdir -p "$RUNNER_TEMP/signing"
-          printf '%s' "$RELEASE_KEYSTORE_BASE64" | tr -d '\r\n ' | base64 -d > "$RUNNER_TEMP/signing/release.jks"
-          if [ ! -s "$RUNNER_TEMP/signing/release.jks" ]; then
-            echo "::error::RELEASE_KEYSTORE_BASE64 解码后为空，请确认是 keystore 文件的 base64 文本"
-            exit 1
-          fi
-          echo "RELEASE_STORE_FILE=$RUNNER_TEMP/signing/release.jks" >> "$GITHUB_ENV"
+          printf '%s' "$RELEASE_SIGNING_CONFIG_B64" | tr -d '\r\n ' | base64 -d > "$RUNNER_TEMP/signing/signing.json"
+          RUNNER_TEMP="$RUNNER_TEMP" GITHUB_ENV="$GITHUB_ENV" python3 - <<'PY'
+          import base64, json, os, pathlib
+
+          temp = pathlib.Path(os.environ["RUNNER_TEMP"], "signing")
+          cfg = json.loads((temp / "signing.json").read_text(encoding="utf-8"))
+          jks = base64.b64decode("".join(cfg["keystoreBase64"].split()))
+          keystore_path = temp / "release.jks"
+          keystore_path.write_bytes(jks)
+          if not jks:
+              raise SystemExit("decoded keystore is empty")
+
+          env_file = pathlib.Path(os.environ["GITHUB_ENV"])
+          with env_file.open("a", encoding="utf-8") as f:
+              f.write(f"RELEASE_STORE_FILE={keystore_path}\n")
+              f.write(f"RELEASE_STORE_PASSWORD={cfg['storePassword']}\n")
+              f.write(f"RELEASE_KEY_ALIAS={cfg['keyAlias']}\n")
+              f.write(f"RELEASE_KEY_PASSWORD={cfg['keyPassword']}\n")
+          print(f"Signing keystore prepared: {keystore_path} ({len(jks)} bytes)")
+          PY
 
       - name: Build signed release APK
         env:
-          RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
-          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
-          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
           AMAP_ANDROID_KEY_RELEASE: ${{ secrets.AMAP_ANDROID_KEY_RELEASE }}
           AMAP_ANDROID_KEY_DEBUG: ${{ secrets.AMAP_ANDROID_KEY_DEBUG }}
           AMAP_WEB_KEY: ${{ secrets.AMAP_WEB_KEY }}
