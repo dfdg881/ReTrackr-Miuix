@@ -2,6 +2,7 @@ package com.trackr.platform.speech
 
 import android.app.Application
 import android.content.Context
+import android.media.AudioAttributes
 import android.media.AudioManager
 import android.os.Looper
 import android.speech.tts.TextToSpeech
@@ -78,7 +79,7 @@ class AndroidTtsAnnouncerTest {
     }
 
     @Test
-    fun initSuccess_speaksChineseWithTransientDuckFocus_thenReleasesFocus() = runTest {
+    fun initSuccess_speaksChineseWithTransientExclusiveFocus_thenReleasesFocus() = runTest {
         ShadowTextToSpeech.addLanguageAvailability(Locale.CHINA)
         val announcer = newAnnouncer()
 
@@ -88,7 +89,10 @@ class AndroidTtsAnnouncerTest {
         assertEquals("325路，还有 2 站，大约 4 分钟到科技园站", engine.lastSpokenText)
         assertEquals(TextToSpeech.QUEUE_FLUSH, engine.queueMode)
         assertEquals(Locale.CHINA, engine.currentLanguage)
-        assertEquals(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK, audio.lastAudioFocusRequest.durationHint)
+        assertEquals(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_EXCLUSIVE, audio.lastAudioFocusRequest.durationHint)
+        val attrs = audio.lastAudioFocusRequest.audioFocusRequest.audioAttributes
+        assertEquals(AudioAttributes.USAGE_ASSISTANCE_NAVIGATION_GUIDANCE, attrs.usage)
+        assertEquals(AudioAttributes.CONTENT_TYPE_SPEECH, attrs.contentType)
         assertNull(audio.lastAbandonedAudioFocusRequest)
 
         // 读完（引擎回调 onDone）归还焦点
@@ -194,5 +198,44 @@ class AndroidTtsAnnouncerTest {
         assertNull(announcer.currentEngine)
         // stop() 在没引擎时什么都不做
         announcer.stop()
+    }
+
+    @Test
+    fun chineseLocaleFallback_usesLocaleChineseWhenChinaUnavailable() = runTest {
+        // 模拟某些厂商引擎拒绝 Locale.CHINA / SIMPLIFIED_CHINESE，只接受 Locale.CHINESE
+        val tried = mutableListOf<Locale>()
+        val announcer = AndroidTtsAnnouncer(
+            context = context,
+            scope = backgroundScope,
+            mainDispatcher = UnconfinedTestDispatcher(testScheduler),
+            createEngine = { ctx, listener ->
+                object : TextToSpeech(ctx, listener) {
+                    override fun setLanguage(loc: Locale?): Int {
+                        if (loc != null) tried += loc
+                        return if (loc == Locale.CHINESE) TextToSpeech.LANG_AVAILABLE else TextToSpeech.LANG_NOT_SUPPORTED
+                    }
+                }
+            }
+        )
+
+        assertTrue(speakWithInit(announcer, "325路即将到站", TextToSpeech.SUCCESS))
+
+        val engine = shadowOf(announcer.currentEngine)
+        assertTrue("应依次回退到 Locale.CHINESE，实际尝试=$tried", tried.last() == Locale.CHINESE && tried.size >= 2)
+        assertEquals("325路即将到站", engine.lastSpokenText)
+        shadowOf(Looper.getMainLooper()).idle()
+    }
+
+    @Test
+    fun missingUtteranceCallback_releasesFocusAfterTimeout() = runTest {
+        ShadowTextToSpeech.addLanguageAvailability(Locale.CHINA)
+        val announcer = newAnnouncer()
+
+        assertTrue(speakWithInit(announcer, "325路还有2站", TextToSpeech.SUCCESS))
+        assertNull(audio.lastAbandonedAudioFocusRequest)
+
+        // 模拟引擎卡死未回调 onDone：超过 FOCUS_TIMEOUT_MILLIS 后自动归还音频焦点，不长期掐住背景音乐
+        advanceTimeBy(AndroidTtsAnnouncer.FOCUS_TIMEOUT_MILLIS + 1)
+        assertNotNull(audio.lastAbandonedAudioFocusRequest)
     }
 }
